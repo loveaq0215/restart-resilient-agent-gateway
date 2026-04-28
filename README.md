@@ -1,5 +1,7 @@
 # Restart-Resilient Agent Gateway
 
+[![CI](https://github.com/loveaq0215/restart-resilient-agent-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/loveaq0215/restart-resilient-agent-gateway/actions/workflows/ci.yml)
+
 Practical recovery primitives for long-running chat-based AI agents.
 
 When an agent gateway restarts during a task, this project helps the next gateway process:
@@ -51,10 +53,24 @@ src/restart_resilient_agent_gateway/
 examples/
   auto_resume_handler_skeleton.py
   minimal_gateway_flow.py
+docs/
+  architecture.md
+  testing.md
+  integration-checklist.md
+  faq.md
 scripts/
   rr-harness
   rr-metrics
 ```
+
+## For new users
+
+Start with these files:
+
+1. [Architecture](docs/architecture.md) — explains the state model and recovery flow.
+2. [Testing](docs/testing.md) — describes what a meaningful restart-resilience test should verify.
+3. [Integration checklist](docs/integration-checklist.md) — a practical checklist for adapting the pattern to a real gateway.
+4. [FAQ](docs/faq.md) — clarifies limitations and common policy choices.
 
 ## Quick start
 
@@ -141,6 +157,16 @@ Not supported:
 ## Repository goals
 
 This is not intended to be a universal framework. The goal is to provide a clear, small, auditable pattern that other agent maintainers can copy or adapt.
+
+## Contributing
+
+Contributions are welcome when they improve clarity, safety, portability, or testability. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Please do not include real tokens, private thread IDs, production chat logs, or credentials in issues or pull requests.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
